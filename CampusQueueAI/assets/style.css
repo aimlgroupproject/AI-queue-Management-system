@@ -1,0 +1,45 @@
+/* Professional Deep Theme */
+.stApp {
+    background-color: #0f172a; /* Deep Slate Blue */
+    color: #f8fafc;
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background-color: #1e293b !important;
+}
+
+/* Header Section */
+.main-header {
+    background-color: #1e293b;
+    border-bottom: 2px solid #38bdf8;
+    padding: 20px;
+    text-align: center;
+    border-radius: 0 0 15px 15px;
+    margin-bottom: 25px;
+}
+
+/* Solid Dashboard Cards */
+.admin-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Metric text color fix */
+[data-testid="stMetricValue"] {
+    color: #38bdf8 !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #94a3b8 !important;
+}
+
+/* Success/Error override for visibility */
+.stAlert {
+    background-color: #1e293b !important;
+    color: white !important;
+    border: 1px solid #334155 !important;
+}

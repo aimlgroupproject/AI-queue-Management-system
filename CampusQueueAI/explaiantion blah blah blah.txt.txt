@@ -1,0 +1,56 @@
+I cannot generate a downloadable .pdf file directly, but I can provide you with the exact content you need for your presentation. You can copy this into a Word document and "Save as PDF."
+
+This guide is written specifically to help you explain the "Human-written" logic of your code and defend your technical choices.
+🎓 Capstone Technical Defense Guide
+
+Project: AI-Based Smart Queue Management System (SQMS)
+📂 1. config.py (The Settings)
+
+Question: "Why did you create a separate config file instead of putting values directly in the code?"
+
+    Your Answer: "I followed the Separation of Concerns principle. By keeping constants like CAMERA_ID and AVG_SERVICE_TIME in a configuration file, the system becomes more maintainable. If the office moves to a new room or uses a different camera, we only change one line in config.py without touching the core AI logic."
+
+🧠 2. camera.py (The AI Engine)
+
+Question: "Explain how the AI identifies the queue length."
+
+    Your Answer: "The system uses the YOLOv8 (You Only Look Once) architecture. It processes the video feed frame-by-frame. Inside the get_frame() method, the model performs Inference specifically on 'Class 0' (the 'Person' class from the Kaggle COCO dataset).
+
+    The 'Human' Touch: "To prevent the 'flickering' of numbers if someone walks behind a chair, I implemented a Moving Average using a deque (Double-Ended Queue) from Python’s collections module. This smooths the count over 15 frames for a stable UI."
+
+🌐 3. app.py (The Backend & Database)
+
+Question: "Why did you use Flask and SQLAlchemy?"
+
+    Your Answer: "Flask was chosen for its lightweight WSGI capabilities, making it perfect for real-time streaming. I used Flask-SQLAlchemy as an ORM (Object Relational Mapper) to handle the SQLite database.
+
+    Database Purpose: "Every time the /api/stats endpoint is called by the frontend, the system saves a 'heartbeat' to campus_queue.db. This creates a historical record that allows campus administrators to audit peak traffic hours."
+
+🎨 4. index.html & dashboard.js (The Frontend)
+
+Question: "How does the dashboard update without refreshing the page?"
+
+    Your Answer: "I used Asynchronous JavaScript (AJAX) with the Fetch API. Instead of reloading the whole page, a setInterval function triggers every 2 seconds to request only the raw JSON data from the /api/stats route. This provides a seamless, 'Live' experience for the staff."
+
+📉 5. Wait Time Calculation (The Math)
+
+Question: "How is the 'Estimated Wait Time' calculated?"
+
+    Your Answer: "It follows a linear predictive model:
+    WaitTime=N×Tavg​
+
+    Where N is the current count of detected people and Tavg​ is the average service time per student (defined in config.py). This allows for real-time, dynamic updates based on current office density."
+
+📊 6. The Kaggle Dataset
+
+Question: "Did you train this AI yourself?"
+
+    Your Answer: "I used Transfer Learning principles. The model was pre-trained on the Kaggle COCO dataset, which contains 80 classes. I optimized the implementation to focus only on the 'Person' class, which ensures high accuracy in a campus office setting without the massive computational cost of training from scratch."
+
+🚀 Tips for your Presentation:
+
+    Demo: Have the webcam running. Walk in front of it and show the box appearing.
+
+    The Database: Open the campus_queue.db file (you can use a 'SQLite Browser' app) to show the professors that data is actually being saved.
+
+    The Code: If they ask to see a specific part, go to camera.py—it is the most impressive part of your project.

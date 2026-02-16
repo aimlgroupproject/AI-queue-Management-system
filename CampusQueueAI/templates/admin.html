@@ -1,0 +1,21 @@
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 text-primary">Current Active Queue</h5>
+        <span class="badge bg-info">Logged in as: {{ current_user.username }}</span>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Token</th>
+                    <th>Student Name</th>
+                    <th>Service Type</th>
+                    <th>Priority</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="queue-table-body">
+                </tbody>
+        </table>
+    </div>
+</div>
